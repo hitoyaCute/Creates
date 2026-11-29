@@ -1,3 +1,4 @@
+#define GATESARRAY_IMPL
 #include "clay_get_pointer_impl.h"
 #include "common.h"
 #include "gates/gates.h"
@@ -40,7 +41,9 @@ int main() {
     Camera2D camera = {.zoom = renderScale};
 
     GatesArray gates = {};
-    Gates_init(&gates, 10);
+    Gates_reserve(&gates, 10);
+
+    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2i, GetScreenHeight() / 2i});
 
     while (!WindowShouldClose()) {
 

@@ -5,7 +5,7 @@ BUILD_DIR = build
 LIB_DIR   = lib
 
 SRC = $(SRC_DIR)/main.c \
-      $(SRC_DIR)/main_structure.c \
+      $(SRC_DIR)/main_scene.c \
       $(SRC_DIR)/utils/transform.c
 OBJ = $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 DEP = $(OBJ:.o=.d)

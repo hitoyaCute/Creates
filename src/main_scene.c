@@ -27,7 +27,7 @@ Clay_RenderCommandArray draw_main_window(int mouse_x, int mouse_y, GatesArray *g
         .layout = {.sizing = max_size},
     }) {
         // draw boxes
-        for (int i = 0; i < gates->count; i++) {
+        for (size_t i = 0; i < gates->count; i++) {
             Clay_Vector2 p = world_to_screen(gates->items[i].x, gates->items[i].y, focus, win, zoom);
 
             CLAY({
@@ -43,7 +43,8 @@ Clay_RenderCommandArray draw_main_window(int mouse_x, int mouse_y, GatesArray *g
                     },
             }) {
                 Clay_PointerData ptr_data = Clay_GetPointerState();
-                if (ptr_data.state == CLAY_POINTER_DATA_PRESSED_THIS_FRAME) {}
+                if (ptr_data.state == CLAY_POINTER_DATA_PRESSED_THIS_FRAME)
+                    printf("testing %d\n", (int)i);
             }
         }
         CLAY({
