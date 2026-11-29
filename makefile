@@ -2,9 +2,11 @@ CC       ?= gcc
 TARGET    = Creates
 SRC_DIR   = src
 BUILD_DIR = build
+LIB_DIR   = lib
 
 SRC = $(SRC_DIR)/main.c \
-      $(SRC_DIR)/main_structure.c
+      $(SRC_DIR)/main_structure.c \
+      $(SRC_DIR)/utils/transform.c
 OBJ = $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 DEP = $(OBJ:.o=.d)
 
@@ -26,6 +28,7 @@ VENDOR_HDRS = $(RAYLIB_H) $(RAYGUI_H) $(CLAY_H)
 
 # project headers via -I, third-party via -isystem (no warnings from them)
 INCLUDES = -I$(SRC_DIR)           \
+	   -I$(LIB_DIR)           \
            -isystem $(RAYLIB_SRC) \
 	   -isystem $(CLAY_DIR)   \
            -isystem $(VENDOR)
@@ -39,7 +42,6 @@ LDLIBS   = -lGL -lm -lpthread -ldl -lrt -lX11
 
 all: $(TARGET)
 
-# ---- fetch dependencies ----
 $(RAYLIB_H):
 	git clone --depth 1 --branch $(RAYLIB_VER) https://github.com/raysan5/raylib.git $(RAYLIB_DIR)
 
