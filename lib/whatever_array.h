@@ -32,6 +32,7 @@ struct ARRAY {
 #define whatever_array_init(wa_ref, size)                                                                         \
     do {                                                                                                          \
         (wa_ref)->capacity = (wa_ref)->count = size;                                                              \
+        (wa_ref)->count = 0;                                                                                      \
         (wa_ref)->items = WA_DECLTYPE((wa_ref)->items) malloc(sizeof(*(wa_ref)->items) * size);                   \
         if ((wa_ref)->items == NULL) {                                                                            \
             fprintf(stderr, "whatever_array_init: failed to init\n");                                             \

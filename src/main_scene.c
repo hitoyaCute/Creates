@@ -43,23 +43,10 @@ Clay_RenderCommandArray draw_main_window(int mouse_x, int mouse_y, GatesArray *g
                     },
             }) {
                 Clay_PointerData ptr_data = Clay_GetPointerState();
-                if (ptr_data.state == CLAY_POINTER_DATA_PRESSED_THIS_FRAME)
+                if (ptr_data.state == CLAY_POINTER_DATA_PRESSED_THIS_FRAME && Clay_Hovered())
                     printf("testing %d\n", (int)i);
             }
         }
-        CLAY({
-            .id = CLAY_IDI("gate", -1),
-            .backgroundColor = COLOR_PINK,
-            .cornerRadius = CLAY_CORNER_RADIUS((GATE_SIZE / 2)),
-            .layout = {.sizing = {CLAY_SIZING_FIXED(GATE_SIZE * zoom), CLAY_SIZING_FIXED(GATE_SIZE * zoom)}},
-            .floating =
-                {
-                    .attachTo = CLAY_ATTACH_TO_ROOT,
-                    .attachPoints = {CLAY_ATTACH_POINT_LEFT_TOP, CLAY_ATTACH_POINT_LEFT_TOP},
-                    .offset = {mouse_x - (GATE_SIZE / 2), mouse_y - (GATE_SIZE / 2)},
-                    .zIndex = 1,
-                },
-        }) {}
 
         // floating
         CLAY({

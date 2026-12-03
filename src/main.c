@@ -44,6 +44,8 @@ int main() {
     Gates_reserve(&gates, 10);
 
     Gates_append(&gates, (Gate){"", GetScreenWidth() / 2i, GetScreenHeight() / 2i});
+    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2i - GATE_SIZE, GetScreenHeight() / 2i - GATE_SIZE});
+    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2i + GATE_SIZE, GetScreenHeight() / 2i + GATE_SIZE});
 
     while (!WindowShouldClose()) {
 
