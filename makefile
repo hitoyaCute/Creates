@@ -40,6 +40,8 @@ LDLIBS   = -lGL -lm -lpthread -ldl -lrt -lX11
 .DELETE_ON_ERROR:
 .PHONY: all run clean distclean
 
+-include local.mk
+
 all: $(TARGET)
 
 $(RAYLIB_H):
