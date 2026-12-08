@@ -11,8 +11,6 @@
 #include <renderers/raylib/raylib.h>
 #include <stdint.h>
 
-#define COLOR_WHITE {255, 255, 255, 255}
-
 Clay_PointerData Clay_GetPointerState() {
     Clay_Context *ctx = Clay_GetCurrentContext();
     return ctx->pointerInfo;
@@ -20,7 +18,7 @@ Clay_PointerData Clay_GetPointerState() {
 
 int main() {
     Clay_Raylib_Initialize(0, 0, "Clay - Raylib Renderer Example",
-                           FLAG_MSAA_4X_HINT | FLAG_FULLSCREEN_MODE | FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
+                           FLAG_MSAA_4X_HINT | FLAG_FULLSCREEN_MODE | FLAG_WINDOW_HIGHDPI);
     // clay's memory stuff
     uint64_t clayRequiredMemory = Clay_MinMemorySize();
     Clay_Arena clayMemory = {.memory = malloc(clayRequiredMemory), .capacity = clayRequiredMemory};
@@ -29,7 +27,7 @@ int main() {
 
     // setting up fonts
     Font fonts[1];
-    fonts[FONT_ID_BODY_16] = LoadFontEx("../resources/fonts/HackNerdFontMono-Regular.ttf", 32, 0, 400);
+    fonts[FONT_ID_BODY_16] = LoadFontEx("./resources/fonts/HackNerdFontMono-Regular.ttf", 32, 0, 400);
     SetTextureFilter(fonts[FONT_ID_BODY_16].texture, TEXTURE_FILTER_BILINEAR);
     Clay_SetMeasureTextFunction(Raylib_MeasureText, fonts);
 
@@ -41,11 +39,11 @@ int main() {
     Camera2D camera = {.zoom = renderScale};
 
     GatesArray gates = {};
-    Gates_reserve(&gates, 10);
+    Gates_init(&gates, 10);
 
-    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2i, GetScreenHeight() / 2i});
-    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2i - GATE_SIZE, GetScreenHeight() / 2i - GATE_SIZE});
-    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2i + GATE_SIZE, GetScreenHeight() / 2i + GATE_SIZE});
+    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2.f, GetScreenHeight() / 2.f});
+    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2.f - GATE_SIZE, GetScreenHeight() / 2.f - GATE_SIZE});
+    Gates_append(&gates, (Gate){"", GetScreenWidth() / 2.f + GATE_SIZE, GetScreenHeight() / 2.f + GATE_SIZE});
 
     while (!WindowShouldClose()) {
 
@@ -57,9 +55,8 @@ int main() {
         Clay_UpdateScrollContainers(1, (Clay_Vector2){scrolldt.x * 2.f, scrolldt.y * 2.f}, GetFrameTime());
 
         // draw the main window
-        Clay_RenderCommandArray render_command =
-            draw_main_window(mouse_pos.x, mouse_pos.y, &gates, (Clay_Vector2){0, 0}, 1.f,
-                             (Clay_Dimensions){GetRenderWidth(), GetRenderHeight()});
+        Clay_RenderCommandArray render_command = draw_main_window(
+            mouse_pos.x, mouse_pos.y, &gates, (Clay_Dimensions){GetRenderWidth(), GetRenderHeight()});
 
         BeginTextureMode(frame_buffer);
         BeginMode2D(camera);
@@ -83,6 +80,7 @@ int main() {
     }
 
     // cleanup
+    Gates_free(&gates);
     // unload our texture so it can be cleaned up
     UnloadRenderTexture(frame_buffer);
 

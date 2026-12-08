@@ -9,7 +9,6 @@ typedef struct {
     const char *name;
     float x, y;
 } Gate;
-Gate NULLGATE;
 
 typedef struct gates_array_impl {
     // len = lenght, cap = cap
@@ -33,7 +32,6 @@ Gate Gates_remove(GatesArray *gates_ref, size_t index);
 char Gate_is_null(Gate gate);
 
 #ifdef GATESARRAY_IMPL
-Gate NULLGATE = {0, 0, 0};
 #define static_cast(type, data)                                                                                   \
     ({                                                                                                            \
         type temp = (data);                                                                                       \
@@ -49,7 +47,7 @@ Gate Gates_remove(GatesArray *gates_ref, size_t index) {
     if (whatever_sparse_pop(gates_ref, index, &out)) {
         return out;
     } else {
-        return NULLGATE;
+        return (Gate){0,0,0};
     }
 }
 char Gate_is_null(Gate gate) { return (gate.name == 0 && gate.x == 0.f && gate.y == 0.f); }
